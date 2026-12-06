@@ -16,10 +16,23 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "home",
+          title: "accueil",
           tabBarIcon: ({ color, size }) => (
             <Ionicons
               name="home-outline"
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="monEquipe"
+        options={{
+          title: "mon équipe",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons
+              name="basketball-hoop-outline"
               size={size}
               color={color}
             />
@@ -30,7 +43,7 @@ export default function TabsLayout() {
       
 
       <Tabs.Screen
-        name="profil"
+        name="monProfil"
         options={{
           title: "Profil",
           tabBarIcon: ({ color, size }) => (
