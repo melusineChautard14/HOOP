@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import {
     Image,
     Pressable,
@@ -7,191 +8,369 @@ import {
     View,
 } from "react-native";
 
-// URL des images officielles de la NBA
-const API = "https://cdn.nba.com/headshots/nba/latest/260x190/";
-
-// Couleurs en fonction du poste du joueur
+// Couleurs en fonction du poste
 const TYPE_COLORS = {
-  "Ailier": {
-    background: "#FFF1DF",
-    border: "#FFB74D",
-    badge: "#E67E22",
-    circle: "#FFE0B2",
-  },
-  "Meneur": {
-    background: "#E3F2FD",
-    border: "#64B5F6",
-    badge: "#1976D2",
-    circle: "#BBDEFB",
-  },
-  "Pivot": {
-    background: "#E8F5E9",
-    border: "#81C784",
-    badge: "#388E3C",
-    circle: "#C8E6C9",
-  },
-  "Ailier fort": {
-    background: "#F3E5F5",
-    border: "#BA68C8",
-    badge: "#8E24AA",
-    circle: "#E1BEE7",
-  },
-  "Arrière": {
-    background: "#FFEBEE",
-    border: "#E57373",
-    badge: "#D32F2F",
-    circle: "#FFCDD2",
-  },
+    "Ailier": {
+        background: "#FFF1DF",
+        border: "#FFB74D",
+        badge: "#E67E22",
+        circle: "#FFE0B2",
+    },
+    "Meneur": {
+        background: "#E3F2FD",
+        border: "#64B5F6",
+        badge: "#1976D2",
+        circle: "#BBDEFB",
+    },
+    "Pivot": {
+        background: "#E8F5E9",
+        border: "#81C784",
+        badge: "#388E3C",
+        circle: "#C8E6C9",
+    },
+    "Ailier fort": {
+        background: "#F3E5F5",
+        border: "#BA68C8",
+        badge: "#8E24AA",
+        circle: "#E1BEE7",
+    },
+    "Arrière": {
+        background: "#FFEBEE",
+        border: "#E57373",
+        badge: "#D32F2F",
+        circle: "#FFCDD2",
+    },
 };
 
 export default function PlayerCard({
-  player,
-  captured,
-  onToggleCapture,
+    player,
+    captured,
+    onToggleCapture,
+    inTeam,
+    onToggleTeam,
+    compact = false,
 }) {
-  const { number, name, type } = player;
+    const router = useRouter();
 
-  const color = TYPE_COLORS[type] || {
-    background: "#F5F5F5",
-    border: "#DDDDDD",
-    badge: "#888888",
-    circle: "#EEEEEE",
-  };
+    const { id, name, type, image, team } = player;
 
-  return (
-    <View
-      style={[
-        styles.card,
-        {
-          backgroundColor: color.background,
-          borderColor: color.border,
-        },
-      ]}
-    >
-      <View style={styles.content}>
+    const color = TYPE_COLORS[type] || {
+        background: "#F5F5F5",
+        border: "#DDDDDD",
+        badge: "#888888",
+        circle: "#EEEEEE",
+    };
+
+    // Ouvrir la fiche du joueur
+    const ouvrirJoueur = () => {
+        router.push({
+            pathname: "/players/[playerId]",
+            params: { playerId: id },
+        });
+    };
+
+    // Version compacte pour Mon équipe
+    if (compact) {
+        return (
+            <View
+                style={[
+                    styles.compactCard,
+                    {
+                        backgroundColor: color.background,
+                        borderColor: color.border,
+                    },
+                ]}
+            >
+                <Pressable
+                    style={styles.compactContent}
+                    onPress={ouvrirJoueur}
+                >
+                    <Text
+                        style={styles.compactName}
+                        numberOfLines={2}
+                    >
+                        {name}
+                    </Text>
+
+                    <View
+                        style={[
+                            styles.compactImageContainer,
+                            { backgroundColor: color.circle },
+                        ]}
+                    >
+                        {image ? (
+                            <Image
+                                source={{ uri: image }}
+                                style={styles.compactImage}
+                                resizeMode="contain"
+                            />
+                        ) : (
+                            <Ionicons
+                                name="person-outline"
+                                size={40}
+                                color="#888888"
+                            />
+                        )}
+                    </View>
+
+                    <Text
+                        style={styles.number}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                    >
+                        {player.jerseyNumber != null &&
+                        player.jerseyNumber !== ""
+                            ? `N° ${player.jerseyNumber}`
+                            : `ID : ${id}`}
+                    </Text>
+                </Pressable>
+
+                {/* Retirer le joueur de mon équipe */}
+                <Pressable
+                    style={styles.compactButton}
+                    onPress={onToggleTeam}
+                    accessibilityLabel="Retirer de mon équipe"
+                >
+                    <Ionicons
+                        name="checkmark"
+                        size={28}
+                        color="#388E3C"
+                    />
+                </Pressable>
+            </View>
+        );
+    }
+
+    // Version normale pour l'accueil
+    return (
         <View
-          style={[
-            styles.imageContainer,
-            { backgroundColor: color.circle },
-          ]}
-        >
-          <Image
-            source={{ uri: `${API}${number}.png` }}
-            style={styles.image}
-            resizeMode="contain"
-          />
-        </View>
-
-        <View style={styles.infos}>
-          <Text style={styles.number}>
-            N° {number}
-          </Text>
-
-          <Text
-            style={styles.name}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.65}
-          >
-            {name}
-          </Text>
-
-          <View
             style={[
-              styles.typeBadge,
-              { backgroundColor: color.badge },
+                styles.card,
+                {
+                    backgroundColor: color.background,
+                    borderColor: color.border,
+                },
             ]}
-          >
-            <Text style={styles.typeText}>
-              {type}
-            </Text>
-          </View>
-        </View>
-      </View>
+        >
+            <Pressable
+                style={styles.content}
+                onPress={ouvrirJoueur}
+            >
+                <View
+                    style={[
+                        styles.imageContainer,
+                        { backgroundColor: color.circle },
+                    ]}
+                >
+                    {image ? (
+                        <Image
+                            source={{ uri: image }}
+                            style={styles.image}
+                            resizeMode="contain"
+                        />
+                    ) : (
+                        <Ionicons
+                            name="person-outline"
+                            size={60}
+                            color="#888888"
+                        />
+                    )}
+                </View>
 
-       <Pressable
-      onPress={onToggleCapture}
-      style={styles.button}
-      accessibilityLabel={captured ? "Retirer le joueur" : "Capturer le joueur"}
-    >
-      <Ionicons
-        name={captured ? "basketball" : "basketball-outline"}
-        size={34}
-        color={captured ? "#F08030" : "#888888"}
-      />
-    </Pressable>
-    </View>
-  );
+                <View style={styles.infos}>
+
+                    <Text style={styles.number}>
+                        {team}
+                    </Text>
+
+                    <Text
+                        style={styles.name}
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.65}
+                    >
+                        {name}
+                    </Text>
+
+                    <View
+                        style={[
+                            styles.typeBadge,
+                            { backgroundColor: color.badge },
+                        ]}
+                    >
+                        <Text style={styles.typeText}>
+                            {type}
+                        </Text>
+                    </View>
+
+                </View>
+            </Pressable>
+
+            {/* Boutons de la carte */}
+            <View style={styles.actions}>
+
+                {/* Capturer le joueur */}
+                <Pressable
+                    onPress={onToggleCapture}
+                    style={styles.button}
+                    accessibilityLabel={
+                        captured
+                            ? "Retirer la capture"
+                            : "Capturer le joueur"
+                    }
+                >
+                    <Ionicons
+                        name={
+                            captured
+                                ? "basketball"
+                                : "basketball-outline"
+                        }
+                        size={34}
+                        color={captured ? "#F08030" : "#888888"}
+                    />
+                </Pressable>
+
+                {/* Ajouter le joueur à mon équipe */}
+                <Pressable
+                    onPress={onToggleTeam}
+                    style={styles.button}
+                    accessibilityLabel={
+                        inTeam
+                            ? "Retirer de mon équipe"
+                            : "Ajouter à mon équipe"
+                    }
+                >
+                    <Ionicons
+                        name={inTeam ? "checkmark" : "add"}
+                        size={34}
+                        color={inTeam ? "#388E3C" : "#888888"}
+                    />
+                </Pressable>
+
+            </View>
+        </View>
+    );
 }
 
-
 const styles = StyleSheet.create({
-  card: {
-    width: "48%",
-    borderWidth: 2,
-    borderRadius: 16,
-    padding: 10,
-    alignItems: "center",
-  },
+    // Carte normale
+    card: {
+        width: "48%",
+        borderWidth: 2,
+        borderRadius: 16,
+        padding: 10,
+        alignItems: "center",
+    },
 
-  content: {
-    width: "100%",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: 8,
-  },
+    content: {
+        width: "100%",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 8,
+    },
 
-  imageContainer: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    justifyContent: "center",
-    alignItems: "center",
-    overflow: "hidden",
-  },
+    imageContainer: {
+        width: 100,
+        height: 100,
+        borderRadius: 50,
+        justifyContent: "center",
+        alignItems: "center",
+        overflow: "hidden",
+    },
 
-  image: {
-    width: 110,
-    height: 100,
-  },
+    image: {
+        width: 110,
+        height: 100,
+    },
 
-  infos: {
-    width: "100%",
-    alignItems: "center",
-    gap: 6,
-  },
+    infos: {
+        width: "100%",
+        alignItems: "center",
+        gap: 6,
+    },
 
-  number: {
-    fontSize: 11,
-    color: "#777777",
-  },
+    number: {
+        fontSize: 11,
+        color: "#777777",
+        textAlign: "center",
+    },
 
-  name: {
-    width: "100%",
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#222222",
-    textAlign: "center",
-  },
+    name: {
+        width: "100%",
+        fontSize: 16,
+        fontWeight: "bold",
+        color: "#222222",
+        textAlign: "center",
+    },
 
-  typeBadge: {
-    borderRadius: 20,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
+    typeBadge: {
+        borderRadius: 20,
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+    },
 
-  typeText: {
-    color: "#FFFFFF",
-    fontSize: 12,
-    fontWeight: "bold",
-  },
+    typeText: {
+        color: "#FFFFFF",
+        fontSize: 12,
+        fontWeight: "bold",
+    },
 
-  button: {
-    width: 44,
-    height: 44,
-    marginTop: 5,
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "flex-start",
-  },
+    actions: {
+        width: "100%",
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginTop: 5,
+    },
+
+    button: {
+        width: 44,
+        height: 44,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+
+    // Carte compacte
+    compactCard: {
+        width: "31%",
+        borderWidth: 2,
+        borderRadius: 12,
+        padding: 6,
+        alignItems: "center",
+    },
+
+    compactContent: {
+        width: "100%",
+        alignItems: "center",
+        gap: 6,
+    },
+
+    compactName: {
+        fontSize: 12,
+        fontWeight: "bold",
+        color: "#222222",
+        textAlign: "center",
+        minHeight: 32,
+    },
+
+    compactImageContainer: {
+        width: 65,
+        height: 65,
+        borderRadius: 35,
+        justifyContent: "center",
+        alignItems: "center",
+        overflow: "hidden",
+    },
+
+    compactImage: {
+        width: 70,
+        height: 65,
+    },
+
+    compactButton: {
+        width: 44,
+        height: 44,
+        justifyContent: "center",
+        alignItems: "center",
+    },
 });

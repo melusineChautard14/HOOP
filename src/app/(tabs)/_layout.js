@@ -1,5 +1,5 @@
 
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
 export default function TabsLayout() {
@@ -32,7 +32,7 @@ export default function TabsLayout() {
         options={{
           title: "mon équipe",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons
+            <MaterialCommunityIcons
               name="basketball-hoop-outline"
               size={size}
               color={color}
