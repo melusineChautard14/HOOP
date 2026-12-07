@@ -11,7 +11,6 @@ import {
 } from "react-native";
 
 import PlayerCard from "../../componets/playerCard";
-import Titre from "../../componets/titre";
 
 import {
   getDonnees,
@@ -101,9 +100,6 @@ export default function MonEquipe() {
             contentContainerStyle={styles.contenu}
             showsVerticalScrollIndicator={false}
         >
-            <View style={styles.logo}>
-                <Titre texte="HOOP" />
-            </View>
 
             <View style={styles.header}>
                 <Text style={styles.title}>
