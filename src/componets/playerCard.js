@@ -11,34 +11,34 @@ import {
 // Couleurs en fonction du poste
 const TYPE_COLORS = {
     "Ailier": {
-        background: "#FFF1DF",
-        border: "#FFB74D",
-        badge: "#E67E22",
-        circle: "#FFE0B2",
+        background: "rgb(120, 63, 39, 0.2)",
+        border: "rgb(120, 63, 39, 0.5)",
+        badge: "rgb(120, 63, 39)",
+        circle: "rgb(120, 63, 39)",
     },
     "Meneur": {
-        background: "#E3F2FD",
-        border: "#64B5F6",
-        badge: "#1976D2",
-        circle: "#BBDEFB",
+        background: "rgb(194, 65, 12, 0.2)",
+        border: "rgb(194, 65, 12, 0.5)",
+        badge: "rgb(194, 65, 12)",
+        circle: "rgb(194, 65, 12)",
     },
     "Pivot": {
-        background: "#E8F5E9",
-        border: "#81C784",
-        badge: "#388E3C",
-        circle: "#C8E6C9",
+        background: "rgb(89, 107, 69, 0.2)",
+        border: "rgb(89, 107, 69, 0.5)",
+        badge: "rgb(89, 107, 69)",
+        circle: "rgb(89, 107, 69)",
     },
     "Ailier fort": {
-        background: "#F3E5F5",
-        border: "#BA68C8",
-        badge: "#8E24AA",
-        circle: "#E1BEE7",
+        background: "rgba(24, 24, 27, 0.2)",
+        border: "rgba(24, 24, 27, 0.5)",
+        badge: "rgba(24, 24, 27)",
+        circle: "#18181B",
     },
     "Arrière": {
-        background: "#FFEBEE",
-        border: "#E57373",
-        badge: "#D32F2F",
-        circle: "#FFCDD2",
+        background: "rgb(145, 33, 33, 0.2)",
+        border: "rgb(145, 33, 33, 0.5)",
+        badge: "rgb(145, 33, 33)",
+        circle: "rgb(145, 33, 33)",
     },
 };
 
@@ -226,7 +226,7 @@ export default function PlayerCard({
                                 : "basketball-outline"
                         }
                         size={34}
-                        color={captured ? "#F08030" : "#888888"}
+                        color={captured ? "#C2410C" : "#888888"}
                     />
                 </Pressable>
 

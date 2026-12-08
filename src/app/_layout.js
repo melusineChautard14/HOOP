@@ -12,7 +12,7 @@ export default function RootLayout() {
                 name="players/[playerId]"
                 options={{
                     title: "Joueur",
-                    headerTintColor: "#F08030",
+                    headerTintColor: "#C2410C",
                 }}
             />
         </Stack>
