@@ -1,11 +1,11 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Image,
-    StyleSheet,
-    Text,
-    View,
+  ActivityIndicator,
+  Image,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -56,7 +56,7 @@ export default function PlayerDetail() {
       <View style={styles.container}>
         <ActivityIndicator
           size="large"
-          color="#F08030"
+          color="#C2410C"
         />
         <Text>Chargement du joueur...</Text>
       </View>
@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
   },
 
   badge: {
-    backgroundColor: "#F08030",
+    backgroundColor: "#C2410C",
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 20,
