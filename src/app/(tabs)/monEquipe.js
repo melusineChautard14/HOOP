@@ -2,19 +2,19 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import {
-  ActivityIndicator,
-  Alert,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
+    ActivityIndicator,
+    Alert,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 
 import PlayerCard from "../../componets/playerCard";
 
 import {
-  getDonnees,
-  toggleEquipe,
+    getDonnees,
+    toggleEquipe,
 } from "../../api/storage";
 
 const POSTES = [
@@ -114,7 +114,7 @@ export default function MonEquipe() {
             {chargement ? (
                 <ActivityIndicator
                     size="large"
-                    color="#F08030"
+                    color="##C2410C"
                 />
             ) : erreur ? (
                 <Text style={styles.posteVide}>
