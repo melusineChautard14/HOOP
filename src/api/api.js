@@ -1,25 +1,17 @@
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const BASE_URL = "https://www.thesportsdb.com/api/v1/json/123";
+// Clé API Premium
+const API_KEY = "REMPLACE_PAR_TA_CLE_PREMIUM";
 
-// Durée de conservation du cache : 24 heures
+const BASE_URL = `https://www.thesportsdb.com/api/v1/json/${API_KEY}`;
+
+// Identifiant de la NBA dans TheSportsDB
+const NBA_LEAGUE_ID = "4387";
+
+// Cache de 24 heures
 const CACHE_DURATION = 24 * 60 * 60 * 1000;
-
 const CACHE_PREFIX = "@HOOP/api/";
-
-// Joueurs que l'on souhaite récupérer
-const PLAYER_NAMES = [
-    "LeBron James",
-    "Stephen Curry",
-    "Victor Wembanyama",
-    "Nikola Jokic",
-    "Luka Doncic",
-    "Giannis Antetokounmpo",
-    "Kevin Durant",
-    "Jayson Tatum",
-    "Anthony Edwards",
-    "Shai Gilgeous-Alexander",
-];
 
 // Traduction des postes
 const POSITIONS = {
@@ -50,86 +42,89 @@ function formatPlayer(player) {
     };
 }
 
-// Fonction commune pour effectuer les requêtes
+// Effectuer une requête avec un cache de 24 heures
 async function request(endpoint) {
     const cacheKey = CACHE_PREFIX + endpoint;
 
-    // Récupérer les données sauvegardées
     const cache = await AsyncStorage.getItem(cacheKey);
-
     const cachedData = cache ? JSON.parse(cache) : null;
 
-    // Vérifier si le cache est encore valide
-    if (cachedData) {
-        const age = Date.now() - cachedData.date;
-
-        if (age < CACHE_DURATION) {
-            return cachedData.data;
-        }
+    // Vérifier si les données sont encore en cache
+    if (cachedData && Date.now() - cachedData.date < CACHE_DURATION) {
+        return cachedData.data;
     }
 
-    // Effectuer une requête vers TheSportsDB
-    const response = await fetch(`${BASE_URL}/${endpoint}`);
+    try {
+        const response = await fetch(`${BASE_URL}/${endpoint}`);
 
-    // Limite de requêtes atteinte
-    if (response.status === 429) {
+        if (!response.ok) {
+            throw new Error(`Erreur API : ${response.status}`);
+        }
 
-        // Utiliser les anciennes données si disponibles
+        const data = await response.json();
+
+        // Sauvegarder les données
+        await AsyncStorage.setItem(
+            cacheKey,
+            JSON.stringify({
+                date: Date.now(),
+                data: data,
+            })
+        );
+
+        return data;
+
+    } catch (error) {
+        // Utiliser les anciennes données si l'API ne répond pas
         if (cachedData) {
             return cachedData.data;
         }
 
-        throw new Error(
-            "Trop de requêtes. Réessaie plus tard."
-        );
+        throw error;
     }
-
-    // Vérifier les autres erreurs
-    if (!response.ok) {
-        throw new Error(`Erreur API : ${response.status}`);
-    }
-
-    const data = await response.json();
-
-    // Sauvegarder les données dans le cache
-    await AsyncStorage.setItem(
-        cacheKey,
-        JSON.stringify({
-            date: Date.now(),
-            data: data,
-        })
-    );
-
-    return data;
 }
 
-// Récupérer la liste des joueurs
-export async function getPlayers() {
-    const joueurs = [];
+// Récupérer toutes les équipes NBA
+async function getNBATeams() {
+    const data = await request(
+        `search_all_teams.php?l=${NBA_LEAGUE_ID}`
+    );
 
-    for (const name of PLAYER_NAMES) {
+    return data.teams || [];
+}
+
+// Récupérer les joueurs des 30 équipes NBA
+export async function getPlayers() {
+    const teams = await getNBATeams();
+    let joueurs = [];
+
+    for (const team of teams) {
 
         const data = await request(
-            `searchplayers.php?p=${encodeURIComponent(name)}`
+            `lookup_all_players.php?id=${team.idTeam}`
         );
 
-        const player = data.player?.find(
-            (p) => p.strSport === "Basketball"
-        );
+        const joueursEquipe = data.player || [];
 
-        if (player) {
-            joueurs.push(formatPlayer(player));
+        for (const player of joueursEquipe) {
+            if (player.strSport === "Basketball") {
+                joueurs.push(formatPlayer(player));
+            }
         }
     }
+
+    // Supprimer les éventuels doublons
+    joueurs = joueurs.filter((player, index, liste) =>
+        liste.findIndex((p) => p.id === player.id) === index
+    );
 
     return joueurs;
 }
 
 // Récupérer les informations d'un joueur
 export async function getPlayer(playerId) {
-
     const data = await request(
-        `lookupplayer.php?id=${encodeURIComponent(playerId)}`
+        `lookupplayer.php?id=${playerId}`
     );
 
     const player = data.players?.[0] || data.player?.[0];
@@ -139,9 +134,8 @@ export async function getPlayer(playerId) {
 
 // Récupérer les statistiques d'un joueur
 export async function getPlayerStats(playerId) {
-
     const data = await request(
-        `lookupplayerstats.php?id=${encodeURIComponent(playerId)}`
+        `lookupplayerstats.php?id=${playerId}`
     );
 
     return data.playerstats || [];
