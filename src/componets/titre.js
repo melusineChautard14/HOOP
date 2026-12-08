@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     title: {
         fontWeight: "bold",
         fontSize: 32,
-        color: "#F08030",
+        color: "#ffffff",
         textAlign: "center",
         letterSpacing: 4,
     },
