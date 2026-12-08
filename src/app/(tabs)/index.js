@@ -37,19 +37,38 @@ function BoutonFiltre({ texte, actif, onPress }) {
   return (
     <Pressable
       onPress={onPress}
+      accessibilityLabel={texte}
       style={[
         styles.boutonFiltre,
         actif && styles.boutonActif,
       ]}
     >
-      <Text
-        style={[
-          styles.texteFiltre,
-          actif && styles.texteActif,
-        ]}
-      >
-        {texte}
-      </Text>
+      {texte === "Capturés" || texte === "Non capturés" ? (
+        <Ionicons
+          name={
+            texte === "Capturés"
+              ? "basketball"
+              : "basketball-outline"
+          }
+          size={26}
+          color={
+            actif
+              ? "#FFFFFF"
+              : texte === "Capturés"
+                ? "#C2410C"
+                : "#888888"
+          }
+        />
+      ) : (
+        <Text
+          style={[
+            styles.texteFiltre,
+            actif && styles.texteActif,
+          ]}
+        >
+          {texte}
+        </Text>
+      )}
     </Pressable>
   );
 }

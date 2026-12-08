@@ -11,34 +11,34 @@ import {
 // Couleurs en fonction du poste
 const TYPE_COLORS = {
     "Ailier": {
-        background: "rgb(120, 63, 39, 0.2)",
-        border: "rgb(120, 63, 39, 0.5)",
+       background: "rgba(194, 64, 12, 0.2)",
+        border: "rgba(194, 64, 12, 0.5)",
         badge: "rgb(120, 63, 39)",
-        circle: "rgb(120, 63, 39)",
+        circle: "rgba(194, 64, 12, 0.54)",
     },
     "Meneur": {
-        background: "rgb(194, 65, 12, 0.2)",
-        border: "rgb(194, 65, 12, 0.5)",
+        background: "rgba(194, 64, 12, 0.2)",
+        border: "rgba(194, 64, 12, 0.5)",
         badge: "rgb(194, 65, 12)",
-        circle: "rgb(194, 65, 12)",
+        circle: "rgba(194, 64, 12, 0.54)",
     },
     "Pivot": {
-        background: "rgb(89, 107, 69, 0.2)",
-        border: "rgb(89, 107, 69, 0.5)",
+       background: "rgba(194, 64, 12, 0.2)",
+        border: "rgba(194, 64, 12, 0.5)",
         badge: "rgb(89, 107, 69)",
-        circle: "rgb(89, 107, 69)",
+        circle: "rgba(194, 64, 12, 0.54)",
     },
     "Ailier fort": {
-        background: "rgba(24, 24, 27, 0.2)",
-        border: "rgba(24, 24, 27, 0.5)",
+        background: "rgba(194, 64, 12, 0.2)",
+        border: "rgba(194, 64, 12, 0.5)",
         badge: "rgba(24, 24, 27)",
-        circle: "#18181B",
+        circle: "rgba(194, 64, 12, 0.54)",
     },
     "Arrière": {
-        background: "rgb(145, 33, 33, 0.2)",
-        border: "rgb(145, 33, 33, 0.5)",
+        background: "rgba(194, 64, 12, 0.2)",
+        border: "rgba(194, 64, 12, 0.5)",
         badge: "rgb(145, 33, 33)",
-        circle: "rgb(145, 33, 33)",
+        circle: "rgba(194, 64, 12, 0.54)",
     },
 };
 
@@ -55,10 +55,10 @@ export default function PlayerCard({
     const { id, name, type, image, team } = player;
 
     const color = TYPE_COLORS[type] || {
-        background: "#F5F5F5",
-        border: "#DDDDDD",
+        background: "rgb(194, 65, 12, 0.2)",
+        border: "#C2410C",
         badge: "#888888",
-        circle: "#EEEEEE",
+        circle: "rgba(194, 64, 12, 0.54)",
     };
 
     // Ouvrir la fiche du joueur
