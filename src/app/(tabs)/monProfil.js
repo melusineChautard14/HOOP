@@ -2,15 +2,15 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import {
-  Image,
-  StyleSheet,
-  Text,
-  View,
+    Image,
+    StyleSheet,
+    Text,
+    View,
 } from "react-native";
 import Svg, { Line, Path, Rect } from "react-native-svg";
 import {
-  compterTitulaires,
-  getDonnees,
+    compterTitulaires,
+    getDonnees,
 } from "../../api/storage";
 
 export default function Profil() {
