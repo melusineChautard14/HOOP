@@ -1,4 +1,3 @@
-
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Clé API Premium
@@ -16,6 +15,8 @@ const CACHE_PREFIX = "@HOOP/api_v2/";
 const POSITIONS = {
     "Small Forward": "Ailier",
     "Point Guard": "Meneur",
+    "Guard": "Meneur",
+    "Forward": "Ailier",
     "Center": "Pivot",
     "Centre": "Pivot",
     "Power Forward": "Ailier fort",
